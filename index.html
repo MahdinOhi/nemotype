@@ -2013,6 +2013,7 @@
       const define = (name, hint, key, fn) =>
         COMMANDS.push({ name, hint, key, fn });
       function buildCommands() {
+        COMMANDS.length = 0;
         define("Menu", "all commands", "Ctrl+P", () => menuDialog());
         define("Theme: toggle light / dark", "", "", toggleTheme);
         define("Reader mode", "", "", () => setMode("reader"));
@@ -2028,10 +2029,6 @@
         define("Import a file", "txt, md, json", "Ctrl+O", () =>
           $("#file").click(),
         );
-        define("Import a backup", "json", "", () => {
-          $("#file").dataset.backup = "1";
-          $("#file").click();
-        });
         define("Export all as .md (zip)", "", "", exportAllMdZip);
         define("Export all as .json", "", "", exportAllJson);
         define("Backup…", "download a copy", "", backupDialog);
@@ -2060,60 +2057,6 @@
           setSetting("spellcheck", !state.settings.spellcheck),
         );
         define("Fullscreen", "toggle", "Ctrl+Shift+F", toggleFullscreen);
-        [
-          "Text",
-          "Heading 1",
-          "Heading 2",
-          "Heading 3",
-          "Bulleted list",
-          "Numbered list",
-          "To-do",
-          "Quote",
-          "Code",
-          "Divider",
-          "Table",
-          "Callout",
-        ].forEach((b, i) =>
-          define("Block: " + b, "type / to insert", "", () =>
-            runSlash(SLASH_ITEMS[i]),
-          ),
-        );
-        ["s", "m", "l"].forEach((s) =>
-          define("Size " + s, "", "", () => setSize(s)),
-        );
-        define("UI zoom in", "", "Ctrl++", () => zoomUI(10));
-        define("UI zoom out", "", "Ctrl+-", () => zoomUI(-10));
-        define("Line width: wider", "", "Alt+wheel up", () =>
-          resizeLineWidth(40),
-        );
-        define("Line width: narrower", "", "Alt+wheel down", () =>
-          resizeLineWidth(-40),
-        );
-        define("Line width: full", "", "", () => setSetting("lineWidth", 0));
-        ["system", "light", "dark", "green", "sand", "night"].forEach((t) =>
-          define("Theme " + t, "", "", () => setSetting("theme", t)),
-        );
-        ["mono", "sans", "serif"].forEach((f) =>
-          define("Font " + f, "", "", () => setSetting("font", f)),
-        );
-        ["courier", "vt323"].forEach((f) =>
-          define("Mono font: " + f, "", "", () => setSetting("monoFont", f)),
-        );
-        define("Cursor block / thin", "toggle", "Ctrl+Shift+K", () =>
-          setSetting(
-            "cursor",
-            state.settings.cursor === "thin" ? "block" : "thin",
-          ),
-        );
-        ["off", "soft", "click", "blip", "typewriter"].forEach((s) =>
-          define("Sound " + s, "", "", () => setSetting("sound", s)),
-        );
-        ["flaticon", "hero"].forEach((i) =>
-          define("Icon " + i, "", "", () => setSetting("icon", i)),
-        );
-        define("Ripples", "toggle animation", "", () =>
-          setSetting("ripples", state.settings.ripples === "on" ? "off" : "on"),
-        );
         define("Keys", "keyboard shortcuts", "", keysDialog);
         define("About", "", "", aboutDialog);
       }
@@ -2148,6 +2091,13 @@
         $("#plist")
           .querySelectorAll("[data-i]")
           .forEach((el) => (el.onclick = () => runPal(+el.dataset.i)));
+        highlightPal(false);
+      }
+      function highlightPal(scroll) {
+        const rows = $("#plist").querySelectorAll("[data-i]");
+        rows.forEach((el, i) => el.classList.toggle("sel", i === palIndex));
+        if (scroll && rows[palIndex])
+          rows[palIndex].scrollIntoView({ block: "nearest" });
       }
       function runPal(i) {
         const c = palItems[i];
@@ -2158,7 +2108,7 @@
       function movePal(d) {
         if (!palItems.length) return;
         palIndex = (palIndex + d + palItems.length) % palItems.length;
-        drawPalette();
+        highlightPal(true);
       }
 
       /* ---------- Notion-style slash menu ---------- */
@@ -2531,19 +2481,19 @@
           } else if (e.key === "Home") {
             e.preventDefault();
             palIndex = 0;
-            drawPalette();
+            highlightPal(true);
           } else if (e.key === "End") {
             e.preventDefault();
             palIndex = palItems.length - 1;
-            drawPalette();
+            highlightPal(true);
           } else if (e.key === "PageDown") {
             e.preventDefault();
             palIndex = Math.min(palIndex + 8, palItems.length - 1);
-            drawPalette();
+            highlightPal(true);
           } else if (e.key === "PageUp") {
             e.preventDefault();
             palIndex = Math.max(palIndex - 8, 0);
-            drawPalette();
+            highlightPal(true);
           } else if (e.key === "Tab") {
             e.preventDefault();
             movePal(e.shiftKey ? -1 : 1);
