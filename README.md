@@ -16,6 +16,6 @@ Open `index.html` in a browser. No install, no build, no dependencies.
 - Themes (system, light, dark, green, sand, night), sizes, fonts (Courier Prime / VT323 / Roboto Slab), sounds, ripples, line numbers, focus mode, and fullscreen.
 - Command palette on `Ctrl+P`; all commands have keyboard shortcuts — see `keys` in the app.
 - `Ctrl` + mouse wheel resizes only the editor font; `Alt` + mouse wheel adjusts the editor line width up to the full window edge; `Ctrl++` / `Ctrl+-` zoom the whole interface. Scrollbars are hidden but all panes still scroll normally.
-- Reader mode (top-right eye icon) makes the page read-only with a wider reading margin; it always resets to edit mode on reload.
+- `Ctrl+E` (or the top-right eye icon) toggles reader mode, which makes the page read-only with a wider reading margin; it always resets to edit mode on reload.
 
 Fonts are loaded from Google Fonts; the app falls back to system fonts offline.
