@@ -13,7 +13,8 @@ Open `index.html` in a browser. No install, no build, no dependencies.
 - Multiple documents with a 30-day trash, duplicate, restore, and a "today" document.
 - Import `.txt` / `.md` / `.json`, export as `.md` / `.txt`, export all as a `.md` ZIP or `.json` backup.
 - Share links that carry the text, including private links locked with a seed word.
-- Themes (system, light, dark, green, sand, night), sizes, fonts (Courier Prime / VT323 / Roboto Slab), sounds, ripples, line numbers, focus mode, and fullscreen.
+- Themes: default, Rose Pine, Gruvbox, Dracula, Celestial, Palenight, Monokai — each works in both light and dark mode; sizes, fonts (Courier Prime / VT323 / Roboto Slab), sounds, ripples, line numbers, focus mode, and fullscreen.
+- `Ctrl+Z` undo / `Ctrl+Y` redo; `Ctrl+Shift+E` cycles themes; `Ctrl+P` → "Change theme".
 - Command palette on `Ctrl+P`; all commands have keyboard shortcuts — see `keys` in the app.
 - `Ctrl` + mouse wheel resizes only the editor font; `Alt` + mouse wheel adjusts the editor line width up to the full window edge; `Ctrl++` / `Ctrl+-` zoom the whole interface. Scrollbars are hidden but all panes still scroll normally.
 - `Ctrl+E` (or the top-right eye icon) toggles reader mode, which makes the page read-only with a wider reading margin; it always resets to edit mode on reload.

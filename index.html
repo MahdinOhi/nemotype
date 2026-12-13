@@ -29,61 +29,67 @@
         --lwpad: 10vw;
         --caret: #000000;
       }
-      [data-theme="light"] {
+      [data-mode="light"] {
         --bg: #ffffff;
         --fg: #000000;
-        --muted: #888;
+        --muted: #888888;
         --line: #e6e6e6;
-        --panel: #fff;
+        --panel: #ffffff;
         --shade: #f2f2f2;
-        --caret: #000;
+        --accent: #6b6f76;
+        --caret: #000000;
       }
-      [data-theme="dark"] {
+      [data-mode="dark"] {
         --bg: #000000;
         --fg: #ffffff;
-        --muted: #888;
+        --muted: #888888;
         --line: #2a2a2a;
         --panel: #0a0a0a;
         --shade: #161616;
-        --caret: #fff;
+        --accent: #a9a9a9;
+        --caret: #ffffff;
       }
-      [data-theme="green"] {
-        --bg: #eef2ea;
-        --fg: #243027;
-        --muted: #7d9080;
-        --line: #d3ddcd;
-        --panel: #f7faf4;
-        --shade: #e2e9dc;
-        --caret: #243027;
+      /* Rose Pine */
+      [data-theme="rosepine"][data-mode="light"] {
+        --fg: #575279; --muted: #9893a5; --line: #e8ddd6; --panel: #fffaf3; --shade: #f4ece6; --accent: #b4637a; --caret: #575279;
       }
-      [data-theme="sand"] {
-        --bg: #f5efe3;
-        --fg: #3a3227;
-        --muted: #9c8e78;
-        --line: #e3d8c3;
-        --panel: #fcf8f0;
-        --shade: #ece2d0;
-        --caret: #3a3227;
+      [data-theme="rosepine"][data-mode="dark"] {
+        --fg: #f2e9e4; --muted: #6e6a86; --line: #26233a; --panel: #0a0912; --shade: #191724; --accent: #ebbcba; --caret: #f2e9e4;
       }
-      [data-theme="night"] {
-        --bg: #101522;
-        --fg: #dce3f0;
-        --muted: #6d7b94;
-        --line: #26304a;
-        --panel: #171e30;
-        --shade: #1e2740;
-        --caret: #dce3f0;
+      /* Gruvbox */
+      [data-theme="grubbox"][data-mode="light"] {
+        --fg: #3c3836; --muted: #928374; --line: #d5c4a1; --panel: #fbf1c7; --shade: #ebdbb2; --accent: #af3a03; --caret: #3c3836;
       }
-      @media (prefers-color-scheme: dark) {
-        [data-theme="system"] {
-          --bg: #000000;
-          --fg: #ffffff;
-          --muted: #888;
-          --line: #2a2a2a;
-          --panel: #0a0a0a;
-          --shade: #161616;
-          --caret: #fff;
-        }
+      [data-theme="grubbox"][data-mode="dark"] {
+        --fg: #ebdbb2; --muted: #928374; --line: #3c3836; --panel: #11100e; --shade: #282828; --accent: #fe8019; --caret: #ebdbb2;
+      }
+      /* Dracula */
+      [data-theme="dracula"][data-mode="light"] {
+        --fg: #282a36; --muted: #6272a4; --line: #dcdce6; --panel: #f8f8fa; --shade: #f0f0f6; --accent: #7c5cff; --caret: #282a36;
+      }
+      [data-theme="dracula"][data-mode="dark"] {
+        --fg: #f8f8f2; --muted: #6272a4; --line: #44475a; --panel: #0d0e13; --shade: #282a36; --accent: #bd93f9; --caret: #f8f8f2;
+      }
+      /* Celestial */
+      [data-theme="celestial"][data-mode="light"] {
+        --fg: #1f2933; --muted: #6b8a86; --line: #cfe3e0; --panel: #f4faf9; --shade: #eef6f5; --accent: #2a9d8f; --caret: #1f2933;
+      }
+      [data-theme="celestial"][data-mode="dark"] {
+        --fg: #dceeea; --muted: #6b8a86; --line: #1e3533; --panel: #070e0d; --shade: #12201f; --accent: #4dd0bf; --caret: #dceeea;
+      }
+      /* Palenight */
+      [data-theme="palenight"][data-mode="light"] {
+        --fg: #2f3240; --muted: #7f849c; --line: #d4d8ee; --panel: #f7f8fd; --shade: #eef0fa; --accent: #5c7cfa; --caret: #2f3240;
+      }
+      [data-theme="palenight"][data-mode="dark"] {
+        --fg: #d4d8ee; --muted: #7f849c; --line: #2b2f42; --panel: #090b12; --shade: #1e2130; --accent: #82aaff; --caret: #d4d8ee;
+      }
+      /* Monokai */
+      [data-theme="monokai"][data-mode="light"] {
+        --fg: #272822; --muted: #8f8f73; --line: #dedec7; --panel: #fafaf4; --shade: #f4f4ec; --accent: #d12f5b; --caret: #272822;
+      }
+      [data-theme="monokai"][data-mode="dark"] {
+        --fg: #f8f8f2; --muted: #8f8f73; --line: #3e3d32; --panel: #0c0c0a; --shade: #272822; --accent: #f92672; --caret: #f8f8f2;
       }
       * {
         box-sizing: border-box;
@@ -677,7 +683,8 @@
         gutter = $("#gutter");
       const KEY = "nemotype-data-v2";
       const DEFAULTS = {
-        theme: "system",
+        theme: "default",
+        mode: "light",
         size: "m",
         fs: 20,
         uiZoom: 100,
@@ -752,6 +759,21 @@
         }
         state.trash = state.trash || [];
         state.settings = { ...DEFAULTS, ...state.settings };
+        const THEMES = [
+          "default",
+          "rosepine",
+          "grubbox",
+          "dracula",
+          "celestial",
+          "palenight",
+          "monokai",
+        ];
+        if (!THEMES.includes(state.settings.theme)) {
+          if (state.settings.theme === "dark" || state.settings.theme === "night")
+            state.settings.mode = "dark";
+          state.settings.theme = "default";
+        }
+        if (state.settings.mode !== "dark") state.settings.mode = "light";
         if (!state.settings.fs)
           state.settings.fs = parseInt(SIZES[state.settings.size] || "20px", 10);
         state.docs.forEach((d) => {
@@ -991,13 +1013,7 @@
         return '<svg viewBox="0 0 512 512" fill="currentColor"><g><rect x="216" y="16" width="80" height="480"/><rect x="16" y="216" width="480" height="80"/><rect x="216" y="16" width="80" height="480" transform="rotate(45 256 256)"/><rect x="216" y="16" width="80" height="480" transform="rotate(135 256 256)"/></g></svg>';
       }
       function isDarkTheme() {
-        const t = state.settings.theme;
-        return (
-          t === "dark" ||
-          t === "night" ||
-          (t === "system" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches)
-        );
+        return state.settings.mode === "dark";
       }
       function tintFavicon() {
         const color = isDarkTheme() ? "#ffffff" : "#000000",
@@ -1038,7 +1054,30 @@
         btn.setAttribute("aria-label", btn.title);
       }
       function toggleTheme() {
-        setSetting("theme", isDarkTheme() ? "light" : "dark");
+        setSetting("mode", isDarkTheme() ? "light" : "dark");
+      }
+      function cycleTheme() {
+        const themes = [
+          "default",
+          "rosepine",
+          "grubbox",
+          "dracula",
+          "celestial",
+          "palenight",
+          "monokai",
+        ];
+        const next = themes[(themes.indexOf(state.settings.theme) + 1) % themes.length];
+        setSetting("theme", next);
+      }
+      function undo() {
+        editor.focus();
+        document.execCommand("undo");
+        editor.dispatchEvent(new Event("input"));
+      }
+      function redo() {
+        editor.focus();
+        document.execCommand("redo");
+        editor.dispatchEvent(new Event("input"));
       }
       function modeSvg(edit) {
         return edit
@@ -1088,6 +1127,7 @@
       function applySettings() {
         const s = state.settings;
         document.body.dataset.theme = s.theme;
+        document.body.dataset.mode = s.mode;
         const font = FONTS[s.font] || FONTS.mono;
         document.documentElement.style.setProperty(
           "--font",
@@ -1111,12 +1151,6 @@
         applyIcon();
         updateThemeToggle();
       }
-      window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", () => {
-          applyIcon();
-          updateThemeToggle();
-        });
       function setSetting(k, v) {
         state.settings[k] = v;
         save();
@@ -1718,7 +1752,7 @@
         ["Appearance", "Whole UI zoom in / out", "Ctrl++ / Ctrl+-"],
         [
           "Appearance",
-          "Theme: system, light, dark, green, sand, night",
+          "Theme: default, rosepine, grubbox, dracula, celestial, palenight, monokai",
           "Ctrl+Shift+E",
         ],
         [
@@ -1751,6 +1785,7 @@
           "Ctrl+K, or paste a URL over them",
         ],
         ["Editing", "Tidy: join broken lines, one blank line", "Ctrl+Alt+T"],
+        ["Editing", "Undo / Redo", "Ctrl+Z / Ctrl+Y"],
         ["Formatting", "Bold / Italic / Code", "Ctrl+B / Ctrl+I / type `code`"],
         ["Formatting", "Make this block a to-do, and back", "Ctrl+Shift+Enter"],
         ["Formatting", "Tick a to-do", "Ctrl+Enter, or click its box"],
@@ -1939,6 +1974,7 @@
   <div class='row' data-c="zoomin"><span class='grow'>UI zoom in</span><small>${s.uiZoom}% · Ctrl++</small></div>
   <div class='row' data-c="zoomout"><span class='grow'>UI zoom out</span><small>Ctrl+-</small></div>
   <div class='row' data-c="theme"><span class='grow'>theme</span><small>${s.theme} · Ctrl+Shift+E</small></div>
+  <div class='row' data-c="mode"><span class='grow'>light / dark</span><small>${s.mode}</small></div>
   <div class='row' data-c="font"><span class='grow'>font</span><small>${s.font} · Ctrl+Shift+A</small></div>
   <div class='row' data-c="monofont"><span class='grow'>mono font<br><small>Courier Prime / VT323</small></span><small>${s.monoFont}</small></div>
   <div class='row' data-c="cursor"><span class='grow'>cursor</span><small>${s.cursor} · Ctrl+Shift+K</small></div>
@@ -1982,8 +2018,14 @@
             setSize(next);
             menuDialog();
           },
-          theme: () =>
-            mc("theme", ["system", "light", "dark", "green", "sand", "night"]),
+          theme: () => {
+            cycleTheme();
+            menuDialog();
+          },
+          mode: () => {
+            toggleTheme();
+            menuDialog();
+          },
           font: () => mc("font", ["mono", "sans", "serif"]),
           monofont: () => mc("monoFont", ["courier", "vt323"]),
           cursor: () => mc("cursor", ["thin", "block"]),
@@ -2015,7 +2057,10 @@
       function buildCommands() {
         COMMANDS.length = 0;
         define("Menu", "all commands", "Ctrl+P", () => menuDialog());
-        define("Theme: toggle light / dark", "", "", toggleTheme);
+        define("Change theme", "cycle all themes", "Ctrl+Shift+E", cycleTheme);
+        define("Light / dark mode", "toggle", "", toggleTheme);
+        define("Undo", "", "Ctrl+Z", undo);
+        define("Redo", "", "Ctrl+Y", redo);
         define("Reader mode", "", "", () => setMode("reader"));
         define("Edit mode", "", "", () => setMode("edit"));
         define(
@@ -2537,15 +2582,10 @@
             "shift+d": newDoc,
             "alt+n": newDoc,
             o: () => $("#file").click(),
-            "shift+e": () =>
-              cycle("theme", [
-                "system",
-                "light",
-                "dark",
-                "green",
-                "sand",
-                "night",
-              ]),
+            "shift+e": cycleTheme,
+            z: undo,
+            y: redo,
+            "shift+z": redo,
             "shift+a": () => cycle("font", ["mono", "sans", "serif"]),
             "shift+y": () =>
               cycle("sound", ["off", "soft", "click", "blip", "typewriter"]),
