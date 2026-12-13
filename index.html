@@ -1011,7 +1011,7 @@
         setSetting("theme", isDarkTheme() ? "light" : "dark");
       }
       function resizeFont(delta) {
-        const fs = Math.max(12, Math.min(48, state.settings.fs + delta));
+        const fs = Math.max(6, Math.min(128, state.settings.fs + delta));
         if (fs !== state.settings.fs) setSetting("fs", fs);
       }
       function zoomUI(delta) {
