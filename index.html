@@ -26,6 +26,7 @@
           monospace;
         --fs: 20px;
         --lw: 100%;
+        --lwpad: 10vw;
         --caret: #000000;
       }
       [data-theme="light"] {
@@ -86,6 +87,13 @@
       }
       * {
         box-sizing: border-box;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      ::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
       }
       html,
       body {
@@ -139,7 +147,7 @@
         margin-right: auto;
         outline: 0;
         overflow: auto;
-        padding: 6vh 10vw 40px;
+        padding: 6vh var(--lwpad, 10vw) 40px;
         caret-color: var(--caret);
         line-height: 1.6;
         word-wrap: break-word;
@@ -1066,7 +1074,8 @@
       }
       function resizeLineWidth(delta) {
         const base = state.settings.lineWidth || editor.clientWidth;
-        const lw = Math.max(320, Math.min(2000, base + delta));
+        const max = editor.parentElement.clientWidth;
+        const lw = Math.max(320, Math.min(max, base + delta));
         if (lw !== state.settings.lineWidth) setSetting("lineWidth", lw);
       }
       function setSize(label) {
@@ -1089,6 +1098,10 @@
         document.documentElement.style.setProperty(
           "--lw",
           s.lineWidth ? s.lineWidth + "px" : "100%",
+        );
+        document.documentElement.style.setProperty(
+          "--lwpad",
+          s.lineWidth ? "20px" : "10vw",
         );
         document.body.classList.toggle("ripples", s.ripples === "on");
         document.body.classList.toggle("blockcaret", s.cursor === "block");
