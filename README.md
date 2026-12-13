@@ -1,0 +1,18 @@
+# Nemotype
+
+A single-file, offline-first WYSIWYG notepad. Everything stays in your browser's `localStorage` — no server, no account, no data sent out.
+
+## Run
+
+Open `index.html` in a browser. No install, no build, no dependencies.
+
+## Features
+
+- Rich-text WYSIWYG editor with a Notion-style `/` block menu (headings, lists, to-dos, quote, code, table, callout, date, time).
+- Multiple documents with a 30-day trash, duplicate, restore, and a "today" document.
+- Import `.txt` / `.md` / `.json`, export as `.md` / `.txt`, export all as a `.md` ZIP or `.json` backup.
+- Share links that carry the text, including private links locked with a seed word.
+- Themes (system, light, dark, green, sand, night), sizes, fonts (Courier Prime / VT323 / Roboto Slab), sounds, ripples, line numbers, focus mode, and fullscreen.
+- Command palette on `Ctrl+P`; all commands have keyboard shortcuts — see `keys` in the app.
+
+Fonts are loaded from Google Fonts; the app falls back to system fonts offline.
