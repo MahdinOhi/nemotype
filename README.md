@@ -9,6 +9,7 @@ Open `index.html` in a browser. No install, no build, no dependencies.
 ## Features
 
 - Rich-text WYSIWYG editor with a Notion-style `/` block menu (headings, lists, to-dos, quote, code, table, callout, date, time).
+- Live Markdown shortcuts: `# …` / `## …` headings, `---` divider, `- ` / `* ` bullets, `1. ` numbered list, `- [ ] ` to-do, `> ` quote, `` ``` `` code block, plus inline `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``.
 - Multiple documents with a 30-day trash, duplicate, restore, and a "today" document.
 - Import `.txt` / `.md` / `.json`, export as `.md` / `.txt`, export all as a `.md` ZIP or `.json` backup.
 - Share links that carry the text, including private links locked with a seed word.

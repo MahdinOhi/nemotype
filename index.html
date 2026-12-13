@@ -1606,6 +1606,16 @@
           "type / at the start of a line",
         ],
         [
+          "Markdown",
+          "Heading # – ######, hr ---, bullets - / *, numbered 1., to-do - [ ], quote >, code ```",
+          "type the marker then a space",
+        ],
+        [
+          "Markdown",
+          "Bold **text**, italic *text*, strike ~~text~~, code `text`",
+          "type the closing marker",
+        ],
+        [
           "Share as a link",
           "A link carrying the text; private locks it with a seed word",
           "Ctrl+Shift+S",
@@ -2201,8 +2211,127 @@
         drawSlash();
       }
 
+      /* ---------- live markdown shortcuts ---------- */
+      function setCaret(node, offset) {
+        const r = document.createRange();
+        r.setStart(node, offset);
+        r.collapse(true);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      }
+      function caretAtEnd(node) {
+        const r = document.createRange();
+        r.selectNodeContents(node);
+        r.collapse(false);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      }
+      function markdownBlock() {
+        const b = block();
+        if (!b || b === editor) return;
+        const s = window.getSelection();
+        if (!s || !s.rangeCount || !b.contains(s.anchorNode)) return;
+        const text = b.textContent;
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(text)) {
+          const hr = document.createElement("hr"),
+            tail = document.createElement("div");
+          tail.appendChild(document.createElement("br"));
+          b.replaceWith(hr, tail);
+          caretAtEnd(tail);
+          return;
+        }
+        let m = text.match(/^(#{1,6})\s$/);
+        if (m) {
+          b.textContent = "";
+          caretAtEnd(b);
+          document.execCommand("formatBlock", false, "h" + m[1].length);
+          return;
+        }
+        if (/^[-*+]\s+\[[ xX]\]\s*$/.test(text)) {
+          const wrap = document.createElement("div");
+          wrap.className = "todo";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          wrap.append(cb, document.createTextNode("\u00a0"));
+          b.replaceWith(wrap);
+          caretAtEnd(wrap);
+          return;
+        }
+        if (/^[-*+]\s$/.test(text)) {
+          b.textContent = "";
+          caretAtEnd(b);
+          document.execCommand("insertUnorderedList");
+          return;
+        }
+        if (/^\d+[.)]\s$/.test(text)) {
+          b.textContent = "";
+          caretAtEnd(b);
+          document.execCommand("insertOrderedList");
+          return;
+        }
+        if (/^>\s$/.test(text)) {
+          b.textContent = "";
+          caretAtEnd(b);
+          document.execCommand("formatBlock", false, "blockquote");
+          return;
+        }
+        if (/^```$/.test(text)) {
+          const pre = document.createElement("pre"),
+            code = document.createElement("code");
+          pre.appendChild(code);
+          code.appendChild(document.createElement("br"));
+          b.replaceWith(pre);
+          caretAtEnd(code);
+        }
+      }
+      function markdownInline() {
+        const s = window.getSelection();
+        if (!s || !s.rangeCount) return;
+        const node = s.anchorNode;
+        if (!node || node.nodeType !== 3 || !editor.contains(node)) return;
+        if (node.parentElement.closest("pre,code")) return;
+        const text = node.textContent, off = s.anchorOffset;
+        const rules = [
+          [/\*\*([^*\n]+)\*\*/g, "strong"],
+          [/__([^_\n]+)__/g, "strong"],
+          [/~~([^~\n]+)~~/g, "del"],
+          [/`([^`\n]+)`/g, "code"],
+          [/\*([^*\n]+)\*/g, "em"],
+          [/_([^_\n]+)_/g, "em"],
+        ];
+        let best = null;
+        rules.forEach(([re, tag]) => {
+          re.lastIndex = 0;
+          let m;
+          while ((m = re.exec(text))) {
+            const end = m.index + m[0].length;
+            if (end <= off && (!best || m.index < best.m.index))
+              best = { m, tag };
+          }
+        });
+        if (!best) return;
+        const { m, tag } = best;
+        const r = document.createRange();
+        r.setStart(node, m.index);
+        r.setEnd(node, m.index + m[0].length);
+        r.deleteContents();
+        const el = document.createElement(tag);
+        el.textContent = m[1];
+        r.insertNode(el);
+        const after = document.createTextNode(text.slice(m.index + m[0].length));
+        el.after(after);
+        setCaret(after, 0);
+      }
+      function markdownShortcuts() {
+        if (!slashActive) markdownBlock();
+        markdownInline();
+      }
+
       /* ---------- events ---------- */
       editor.addEventListener("input", () => {
+        markdownShortcuts();
         const d = current();
         if (!d) return;
         d.html = editor.innerHTML;
