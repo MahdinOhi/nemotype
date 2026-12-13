@@ -25,6 +25,7 @@
           "Courier Prime", "ui-monospace", SFMono-Regular, Menlo, Consolas,
           monospace;
         --fs: 20px;
+        --lw: 100%;
         --caret: #000000;
       }
       [data-theme="light"] {
@@ -132,6 +133,10 @@
       #editor {
         flex: 1;
         min-width: 0;
+        width: 100%;
+        max-width: var(--lw, 100%);
+        margin-left: auto;
+        margin-right: auto;
         outline: 0;
         overflow: auto;
         padding: 6vh 10vw 40px;
@@ -668,6 +673,7 @@
         size: "m",
         fs: 20,
         uiZoom: 100,
+        lineWidth: 0,
         font: "mono",
         monoFont: "courier",
         cursor: "thin",
@@ -1058,6 +1064,11 @@
         const z = Math.max(50, Math.min(200, state.settings.uiZoom + delta));
         if (z !== state.settings.uiZoom) setSetting("uiZoom", z);
       }
+      function resizeLineWidth(delta) {
+        const base = state.settings.lineWidth || editor.clientWidth;
+        const lw = Math.max(320, Math.min(2000, base + delta));
+        if (lw !== state.settings.lineWidth) setSetting("lineWidth", lw);
+      }
       function setSize(label) {
         state.settings.size = label;
         state.settings.fs = parseInt(SIZES[label], 10);
@@ -1075,6 +1086,10 @@
         );
         document.documentElement.style.setProperty("--fs", s.fs + "px");
         document.documentElement.style.zoom = (s.uiZoom || 100) / 100;
+        document.documentElement.style.setProperty(
+          "--lw",
+          s.lineWidth ? s.lineWidth + "px" : "100%",
+        );
         document.body.classList.toggle("ripples", s.ripples === "on");
         document.body.classList.toggle("blockcaret", s.cursor === "block");
         gutter.classList.toggle("off", !s.lines);
@@ -1686,6 +1701,7 @@
         ["Editor", "Spellcheck", "Ctrl+Shift+;"],
         ["Editor", "Fullscreen", "Ctrl+Shift+F"],
         ["Appearance", "Editor font size up / down", "Ctrl + mouse wheel up / down"],
+        ["Appearance", "Editor line width wider / narrower", "Alt + mouse wheel up / down"],
         ["Appearance", "Whole UI zoom in / out", "Ctrl++ / Ctrl+-"],
         [
           "Appearance",
@@ -1906,6 +1922,7 @@
   <div class='row' data-c="full"><span class='grow'>fullscreen</span><small>Ctrl+Shift+F</small></div>
   <h3>Appearance</h3>
   <div class='row' data-c="size"><span class='grow'>size</span><small>${s.fs}px · Ctrl+wheel</small></div>
+  <div class='row' data-c="linewidth"><span class='grow'>line width</span><small>${s.lineWidth ? s.lineWidth + "px" : "full"} · Alt+wheel</small></div>
   <div class='row' data-c="zoomin"><span class='grow'>UI zoom in</span><small>${s.uiZoom}% · Ctrl++</small></div>
   <div class='row' data-c="zoomout"><span class='grow'>UI zoom out</span><small>Ctrl+-</small></div>
   <div class='row' data-c="theme"><span class='grow'>theme</span><small>${s.theme} · Ctrl+Shift+E</small></div>
@@ -1945,6 +1962,7 @@
           full: toggleFullscreen,
           zoomin: () => zoomUI(10),
           zoomout: () => zoomUI(-10),
+          linewidth: () => resizeLineWidth(40),
           size: () => {
             const opts = ["s", "m", "l"],
               next = opts[(opts.indexOf(s.size) + 1) % opts.length];
@@ -2052,6 +2070,13 @@
         );
         define("UI zoom in", "", "Ctrl++", () => zoomUI(10));
         define("UI zoom out", "", "Ctrl+-", () => zoomUI(-10));
+        define("Line width: wider", "", "Alt+wheel up", () =>
+          resizeLineWidth(40),
+        );
+        define("Line width: narrower", "", "Alt+wheel down", () =>
+          resizeLineWidth(-40),
+        );
+        define("Line width: full", "", "", () => setSetting("lineWidth", 0));
         ["system", "light", "dark", "green", "sand", "night"].forEach((t) =>
           define("Theme " + t, "", "", () => setSetting("theme", t)),
         );
@@ -2423,6 +2448,11 @@
       editor.addEventListener(
         "wheel",
         (e) => {
+          if (e.altKey) {
+            e.preventDefault();
+            resizeLineWidth(e.deltaY < 0 ? 40 : -40);
+            return;
+          }
           if (!e.ctrlKey && !e.metaKey) return;
           e.preventDefault();
           resizeFont(e.deltaY < 0 ? 1 : -1);
