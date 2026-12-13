@@ -650,6 +650,8 @@
       const DEFAULTS = {
         theme: "system",
         size: "m",
+        fs: 20,
+        uiZoom: 100,
         font: "mono",
         monoFont: "courier",
         cursor: "thin",
@@ -720,6 +722,8 @@
         }
         state.trash = state.trash || [];
         state.settings = { ...DEFAULTS, ...state.settings };
+        if (!state.settings.fs)
+          state.settings.fs = parseInt(SIZES[state.settings.size] || "20px", 10);
         state.docs.forEach((d) => {
           if (d.html == null) d.html = markdownToHtml(d.text || "");
           if (d.text == null) d.text = htmlToText(d.html);
@@ -1006,6 +1010,21 @@
       function toggleTheme() {
         setSetting("theme", isDarkTheme() ? "light" : "dark");
       }
+      function resizeFont(delta) {
+        const fs = Math.max(12, Math.min(48, state.settings.fs + delta));
+        if (fs !== state.settings.fs) setSetting("fs", fs);
+      }
+      function zoomUI(delta) {
+        const z = Math.max(50, Math.min(200, state.settings.uiZoom + delta));
+        if (z !== state.settings.uiZoom) setSetting("uiZoom", z);
+      }
+      function setSize(label) {
+        state.settings.size = label;
+        state.settings.fs = parseInt(SIZES[label], 10);
+        save();
+        applySettings();
+        status("size: " + label);
+      }
       function applySettings() {
         const s = state.settings;
         document.body.dataset.theme = s.theme;
@@ -1014,10 +1033,8 @@
           "--font",
           typeof font === "function" ? font() : font,
         );
-        document.documentElement.style.setProperty(
-          "--fs",
-          SIZES[s.size] || SIZES.m,
-        );
+        document.documentElement.style.setProperty("--fs", s.fs + "px");
+        document.documentElement.style.zoom = (s.uiZoom || 100) / 100;
         document.body.classList.toggle("ripples", s.ripples === "on");
         document.body.classList.toggle("blockcaret", s.cursor === "block");
         gutter.classList.toggle("off", !s.lines);
@@ -1627,7 +1644,8 @@
         ["Editor", "Contents: jump to a heading", "Ctrl+Shift+L"],
         ["Editor", "Spellcheck", "Ctrl+Shift+;"],
         ["Editor", "Fullscreen", "Ctrl+Shift+F"],
-        ["Appearance", "Size s / m / l", "Ctrl++ / Ctrl+-"],
+        ["Appearance", "Editor font size up / down", "Ctrl + mouse wheel up / down"],
+        ["Appearance", "Whole UI zoom in / out", "Ctrl++ / Ctrl+-"],
         [
           "Appearance",
           "Theme: system, light, dark, green, sand, night",
@@ -1846,7 +1864,9 @@
   <div class='row' data-c="spell"><span class='grow'>spellcheck</span><small>${s.spellcheck ? "on" : "off"} · Ctrl+Shift+;</small></div>
   <div class='row' data-c="full"><span class='grow'>fullscreen</span><small>Ctrl+Shift+F</small></div>
   <h3>Appearance</h3>
-  <div class='row' data-c="size"><span class='grow'>size</span><small>${s.size} · Ctrl+ / Ctrl-</small></div>
+  <div class='row' data-c="size"><span class='grow'>size</span><small>${s.fs}px · Ctrl+wheel</small></div>
+  <div class='row' data-c="zoomin"><span class='grow'>UI zoom in</span><small>${s.uiZoom}% · Ctrl++</small></div>
+  <div class='row' data-c="zoomout"><span class='grow'>UI zoom out</span><small>Ctrl+-</small></div>
   <div class='row' data-c="theme"><span class='grow'>theme</span><small>${s.theme} · Ctrl+Shift+E</small></div>
   <div class='row' data-c="font"><span class='grow'>font</span><small>${s.font} · Ctrl+Shift+A</small></div>
   <div class='row' data-c="monofont"><span class='grow'>mono font<br><small>Courier Prime / VT323</small></span><small>${s.monoFont}</small></div>
@@ -1882,7 +1902,14 @@
           contents: contentsDialog,
           spell: () => setSetting("spellcheck", !s.spellcheck),
           full: toggleFullscreen,
-          size: () => mc("size", ["s", "m", "l"]),
+          zoomin: () => zoomUI(10),
+          zoomout: () => zoomUI(-10),
+          size: () => {
+            const opts = ["s", "m", "l"],
+              next = opts[(opts.indexOf(s.size) + 1) % opts.length];
+            setSize(next);
+            menuDialog();
+          },
           theme: () =>
             mc("theme", ["system", "light", "dark", "green", "sand", "night"]),
           font: () => mc("font", ["mono", "sans", "serif"]),
@@ -1978,8 +2005,10 @@
           ),
         );
         ["s", "m", "l"].forEach((s) =>
-          define("Size " + s, "", "", () => setSetting("size", s)),
+          define("Size " + s, "", "", () => setSize(s)),
         );
+        define("UI zoom in", "", "Ctrl++", () => zoomUI(10));
+        define("UI zoom out", "", "Ctrl+-", () => zoomUI(-10));
         ["system", "light", "dark", "green", "sand", "night"].forEach((t) =>
           define("Theme " + t, "", "", () => setSetting("theme", t)),
         );
@@ -2348,6 +2377,15 @@
         playSound(state.settings.sound);
         checkSlash();
       });
+      editor.addEventListener(
+        "wheel",
+        (e) => {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          resizeFont(e.deltaY < 0 ? 1 : -1);
+        },
+        { passive: false },
+      );
       editor.addEventListener("scroll", () => {
         gutter.scrollTop = editor.scrollTop;
       });
@@ -2484,10 +2522,9 @@
             "shift+;": () =>
               setSetting("spellcheck", !state.settings.spellcheck),
             "shift+f": toggleFullscreen,
-            "+": () =>
-              setSetting("size", state.settings.size === "s" ? "m" : "l"),
-            "-": () =>
-              setSetting("size", state.settings.size === "l" ? "m" : "s"),
+            "+": () => zoomUI(10),
+            "=": () => zoomUI(10),
+            "-": () => zoomUI(-10),
             b: () => fmt("bold"),
             i: () => fmt("italic"),
             e: () => fmt("code"),
