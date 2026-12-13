@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Roboto+Slab:wght@400;700&family=VT323&display=swap"
       rel="stylesheet"
     />
-    <link id="favicon" rel="icon" type="image/svg+xml" href="shape.png" />
+    <link id="favicon" rel="icon" type="image/png" href="shape.png" />
     <style>
       :root {
         --bg: #ffffff;
@@ -965,13 +965,31 @@
             window.matchMedia("(prefers-color-scheme: dark)").matches)
         );
       }
+      function tintFavicon() {
+        const color = isDarkTheme() ? "#ffffff" : "#000000",
+          img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          ctx.globalCompositeOperation = "source-in";
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, c.width, c.height);
+          $("#favicon").href = c.toDataURL("image/png");
+        };
+        img.src = "shape.png";
+      }
       function applyIcon() {
         const kind = state.settings.icon,
           color = isDarkTheme() ? "#ffffff" : "#000000";
         $("#brandIcon").innerHTML = iconSvg(kind);
-        $("#favicon").href =
-          "data:image/svg+xml," +
-          encodeURIComponent(iconSvg(kind).replace(/currentColor/g, color));
+        if (kind === "flaticon") tintFavicon();
+        else
+          $("#favicon").href =
+            "data:image/svg+xml," +
+            encodeURIComponent(iconSvg(kind).replace(/currentColor/g, color));
       }
       function themeSvg(dark) {
         return dark
