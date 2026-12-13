@@ -1813,6 +1813,37 @@
   <p style="color:var(--muted);font-size:12px">A single-file, offline-first notepad. Your data stays in localStorage on this device.</p>
   <div class='modal-actions'><button class='btn' data-close>close</button></div>`);
       }
+      const THEME_LABELS = {
+        default: "Default",
+        rosepine: "Rose Pine",
+        grubbox: "Gruvbox",
+        dracula: "Dracula",
+        celestial: "Celestial",
+        palenight: "Palenight",
+        monokai: "Monokai",
+      };
+      function themeDialog() {
+        const s = state.settings;
+        let h = "<h2>Change theme</h2><h3>Light / dark</h3>";
+        h += `<div class='row' data-mode><span class='grow'>mode</span><small>${s.mode} · click to flip</small></div>`;
+        h += "<h3>Theme</h3>";
+        Object.keys(THEME_LABELS).forEach((t) => {
+          h += `<div class='row' data-theme='${t}'><span class='grow'>${THEME_LABELS[t]}</span><small>${t === s.theme ? "current" : ""}</small></div>`;
+        });
+        h += "<div class='modal-actions'><button class='btn' data-close>close</button></div>";
+        openModal(h, (root) => {
+          root.querySelector("[data-mode]").onclick = () => {
+            toggleTheme();
+            themeDialog();
+          };
+          root.querySelectorAll("[data-theme]").forEach((el) => {
+            el.onclick = () => {
+              setSetting("theme", el.dataset.theme);
+              themeDialog();
+            };
+          });
+        });
+      }
       function docListHtml() {
         const fmt = (t) => new Date(t).toLocaleString();
         let h = "<h3>Documents</h3>";
@@ -2018,10 +2049,7 @@
             setSize(next);
             menuDialog();
           },
-          theme: () => {
-            cycleTheme();
-            menuDialog();
-          },
+          theme: themeDialog,
           mode: () => {
             toggleTheme();
             menuDialog();
@@ -2057,7 +2085,7 @@
       function buildCommands() {
         COMMANDS.length = 0;
         define("Menu", "all commands", "Ctrl+P", () => menuDialog());
-        define("Change theme", "cycle all themes", "Ctrl+Shift+E", cycleTheme);
+        define("Change theme…", "choose a theme", "", themeDialog);
         define("Light / dark mode", "toggle", "", toggleTheme);
         define("Undo", "", "Ctrl+Z", undo);
         define("Redo", "", "Ctrl+Y", redo);
