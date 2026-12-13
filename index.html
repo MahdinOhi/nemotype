@@ -309,7 +309,8 @@
         color: var(--muted);
         opacity: 0.8;
       }
-      #themeToggle {
+      #themeToggle,
+      #modeToggle {
         position: fixed;
         top: 12px;
         right: 20px;
@@ -322,14 +323,24 @@
         border-radius: 6px;
         line-height: 0;
       }
-      #themeToggle:hover {
+      #themeToggle:hover,
+      #modeToggle:hover {
         background: var(--shade);
         color: var(--fg);
       }
-      #themeToggle svg {
+      #themeToggle svg,
+      #modeToggle svg {
         width: 18px;
         height: 18px;
         display: block;
+      }
+      #modeToggle {
+        right: 58px;
+      }
+      body.reader #editor {
+        padding-left: 16vw;
+        padding-right: 16vw;
+        caret-color: transparent;
       }
       #status {
         opacity: 0.7;
@@ -619,6 +630,11 @@
       </div>
     </div>
     <button
+      id="modeToggle"
+      title="Switch to reader mode"
+      aria-label="Switch to reader mode"
+    ></button>
+    <button
       id="themeToggle"
       title="Toggle light / dark"
       aria-label="Toggle light or dark theme"
@@ -663,7 +679,7 @@
         shortCount: false,
         icon: "flaticon",
       };
-      let state, currentId, statusTimer;
+      let state, currentId, statusTimer, mode = "edit";
 
       /* ---------- data ---------- */
       const uid = () =>
@@ -1009,6 +1025,30 @@
       }
       function toggleTheme() {
         setSetting("theme", isDarkTheme() ? "light" : "dark");
+      }
+      function modeSvg(edit) {
+        return edit
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14.5 6.5 3 3"/></svg>';
+      }
+      function updateModeToggle() {
+        const btn = $("#modeToggle");
+        btn.innerHTML = modeSvg(mode === "edit");
+        btn.title = mode === "edit" ? "Switch to reader mode" : "Switch to edit mode";
+        btn.setAttribute("aria-label", btn.title);
+      }
+      function setMode(m) {
+        mode = m;
+        document.body.classList.toggle("reader", m === "reader");
+        editor.contentEditable = m === "edit" ? "true" : "false";
+        $("#slash").classList.remove("on");
+        slashActive = false;
+        updateModeToggle();
+        if (m === "edit") editor.focus();
+        else editor.blur();
+      }
+      function toggleMode() {
+        setMode(mode === "edit" ? "reader" : "edit");
       }
       function resizeFont(delta) {
         const fs = Math.max(6, Math.min(128, state.settings.fs + delta));
@@ -1639,6 +1679,7 @@
         ],
         ["Export as .md / .txt", "Download this document", "Ctrl+S / menu"],
         ["Print or save as PDF", "Print this document", "Ctrl+Shift+P"],
+        ["Editor", "Reader / edit mode", "top-right button or Ctrl+P"],
         ["Editor", "Line numbers", "Ctrl+Shift+U"],
         ["Editor", "Focus mode", "Ctrl+D"],
         ["Editor", "Contents: jump to a heading", "Ctrl+Shift+L"],
@@ -1943,6 +1984,8 @@
       function buildCommands() {
         define("Menu", "all commands", "Ctrl+P", () => menuDialog());
         define("Theme: toggle light / dark", "", "", toggleTheme);
+        define("Reader mode", "", "", () => setMode("reader"));
+        define("Edit mode", "", "", () => setMode("edit"));
         define(
           "Documents…",
           "manage, duplicate, trash",
@@ -2399,6 +2442,7 @@
         }
       });
       $("#themeToggle").addEventListener("click", toggleTheme);
+      $("#modeToggle").addEventListener("click", toggleMode);
       $("#cmdHint").addEventListener("click", openPalette);
       document.addEventListener("click", (e) => {
         if (e.target.closest("[data-close]")) closeModal();
@@ -2574,7 +2618,7 @@
       applySettings();
       render();
       readHash();
-      editor.focus();
+      setMode("edit");
     </script>
   </body>
 </html>
