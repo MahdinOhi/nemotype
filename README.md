@@ -4,7 +4,7 @@ A single-file, offline-first WYSIWYG notepad. Everything stays in your browser's
 
 ## Run
 
-Open `index.html` in a browser. No install, no build, no dependencies.
+Open `index.html` in a browser — `style.css` and `script.js` sit beside it. No install, no build, no dependencies.
 
 ## Features
 
