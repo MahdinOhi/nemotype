@@ -38,6 +38,7 @@
         --shade: #f2f2f2;
         --accent: #6b6f76;
         --caret: #000000;
+        --code-kw: #6b6f76; --code-str: #0a7d5c; --code-num: #a05a00; --code-com: #9a9a9a; --code-fn: #1a5a8a;
       }
       [data-mode="dark"] {
         --bg: #000000;
@@ -48,48 +49,61 @@
         --shade: #161616;
         --accent: #a9a9a9;
         --caret: #ffffff;
+        --code-kw: #c792ea; --code-str: #c3e88d; --code-num: #f78c6c; --code-com: #7f849c; --code-fn: #82aaff;
       }
       /* Rose Pine */
       [data-theme="rosepine"][data-mode="light"] {
-        --fg: #575279; --muted: #9893a5; --line: #e8ddd6; --panel: #fffaf3; --shade: #f4ece6; --accent: #b4637a; --caret: #575279;
+        --bg: #faf4ed; --fg: #575279; --muted: #9893a5; --line: #e8ddd6; --panel: #fffaf3; --shade: #f4ece6; --accent: #b4637a; --caret: #575279;
+        --code-kw: #b4637a; --code-str: #569f83; --code-num: #ea9d34; --code-com: #9893a5; --code-fn: #907aa9;
       }
       [data-theme="rosepine"][data-mode="dark"] {
-        --fg: #f2e9e4; --muted: #6e6a86; --line: #26233a; --panel: #0a0912; --shade: #191724; --accent: #ebbcba; --caret: #f2e9e4;
+        --bg: #191724; --fg: #f2e9e4; --muted: #6e6a86; --line: #26233a; --panel: #1f1d2e; --shade: #26233a; --accent: #ebbcba; --caret: #f2e9e4;
+        --code-kw: #ebbcba; --code-str: #31748f; --code-num: #ea9d34; --code-com: #6e6a86; --code-fn: #c4a7e7;
       }
       /* Gruvbox */
       [data-theme="grubbox"][data-mode="light"] {
-        --fg: #3c3836; --muted: #928374; --line: #d5c4a1; --panel: #fbf1c7; --shade: #ebdbb2; --accent: #af3a03; --caret: #3c3836;
+        --bg: #fbf1c7; --fg: #3c3836; --muted: #928374; --line: #d5c4a1; --panel: #fbf1c7; --shade: #ebdbb2; --accent: #af3a03; --caret: #3c3836;
+        --code-kw: #af3a03; --code-str: #79740e; --code-num: #8f3f71; --code-com: #928374; --code-fn: #076678;
       }
       [data-theme="grubbox"][data-mode="dark"] {
-        --fg: #ebdbb2; --muted: #928374; --line: #3c3836; --panel: #11100e; --shade: #282828; --accent: #fe8019; --caret: #ebdbb2;
+        --bg: #282828; --fg: #ebdbb2; --muted: #928374; --line: #3c3836; --panel: #32302f; --shade: #3c3836; --accent: #fe8019; --caret: #ebdbb2;
+        --code-kw: #fb4934; --code-str: #b8bb26; --code-num: #d3869b; --code-com: #928374; --code-fn: #83a598;
       }
       /* Dracula */
       [data-theme="dracula"][data-mode="light"] {
-        --fg: #282a36; --muted: #6272a4; --line: #dcdce6; --panel: #f8f8fa; --shade: #f0f0f6; --accent: #7c5cff; --caret: #282a36;
+        --bg: #f8f8f2; --fg: #282a36; --muted: #6272a4; --line: #dcdce6; --panel: #f8f8fa; --shade: #f0f0f6; --accent: #7c5cff; --caret: #282a36;
+        --code-kw: #7c5cff; --code-str: #00a878; --code-num: #b5179e; --code-com: #6272a4; --code-fn: #3a7afe;
       }
       [data-theme="dracula"][data-mode="dark"] {
-        --fg: #f8f8f2; --muted: #6272a4; --line: #44475a; --panel: #0d0e13; --shade: #282a36; --accent: #bd93f9; --caret: #f8f8f2;
+        --bg: #282a36; --fg: #f8f8f2; --muted: #6272a4; --line: #44475a; --panel: #343746; --shade: #44475a; --accent: #bd93f9; --caret: #f8f8f2;
+        --code-kw: #ff79c6; --code-str: #f1fa8c; --code-num: #bd93f9; --code-com: #6272a4; --code-fn: #50fa7b;
       }
       /* Celestial */
       [data-theme="celestial"][data-mode="light"] {
-        --fg: #1f2933; --muted: #6b8a86; --line: #cfe3e0; --panel: #f4faf9; --shade: #eef6f5; --accent: #2a9d8f; --caret: #1f2933;
+        --bg: #f4faf9; --fg: #1f2933; --muted: #6b8a86; --line: #cfe3e0; --panel: #f4faf9; --shade: #eef6f5; --accent: #2a9d8f; --caret: #1f2933;
+        --code-kw: #2a9d8f; --code-str: #c1121f; --code-num: #9a031e; --code-com: #6b8a86; --code-fn: #1d3557;
       }
       [data-theme="celestial"][data-mode="dark"] {
-        --fg: #dceeea; --muted: #6b8a86; --line: #1e3533; --panel: #070e0d; --shade: #12201f; --accent: #4dd0bf; --caret: #dceeea;
+        --bg: #12201f; --fg: #dceeea; --muted: #6b8a86; --line: #1e3533; --panel: #18302d; --shade: #1e3533; --accent: #4dd0bf; --caret: #dceeea;
+        --code-kw: #4dd0bf; --code-str: #ff8fa3; --code-num: #ffb703; --code-com: #6b8a86; --code-fn: #8ecae6;
       }
       /* Palenight */
       [data-theme="palenight"][data-mode="light"] {
-        --fg: #2f3240; --muted: #7f849c; --line: #d4d8ee; --panel: #f7f8fd; --shade: #eef0fa; --accent: #5c7cfa; --caret: #2f3240;
+        --bg: #f7f8fd; --fg: #2f3240; --muted: #7f849c; --line: #d4d8ee; --panel: #f7f8fd; --shade: #eef0fa; --accent: #5c7cfa; --caret: #2f3240;
+        --code-kw: #5c7cfa; --code-str: #00b894; --code-num: #e17055; --code-com: #7f849c; --code-fn: #0984e3;
       }
       [data-theme="palenight"][data-mode="dark"] {
-        --fg: #d4d8ee; --muted: #7f849c; --line: #2b2f42; --panel: #090b12; --shade: #1e2130; --accent: #82aaff; --caret: #d4d8ee;
+        --bg: #1e2130; --fg: #d4d8ee; --muted: #7f849c; --line: #2b2f42; --panel: #272b3d; --shade: #2b2f42; --accent: #82aaff; --caret: #d4d8ee;
+        --code-kw: #82aaff; --code-str: #c3e88d; --code-num: #f78c6c; --code-com: #7f849c; --code-fn: #82aaff;
       }
       /* Monokai */
       [data-theme="monokai"][data-mode="light"] {
-        --fg: #272822; --muted: #8f8f73; --line: #dedec7; --panel: #fafaf4; --shade: #f4f4ec; --accent: #d12f5b; --caret: #272822;
+        --bg: #f9f9f5; --fg: #272822; --muted: #8f8f73; --line: #dedec7; --panel: #fafaf4; --shade: #f4f4ec; --accent: #d12f5b; --caret: #272822;
+        --code-kw: #d12f5b; --code-str: #218c74; --code-num: #b8860b; --code-com: #8f8f73; --code-fn: #0079a5;
       }
       [data-theme="monokai"][data-mode="dark"] {
-        --fg: #f8f8f2; --muted: #8f8f73; --line: #3e3d32; --panel: #0c0c0a; --shade: #272822; --accent: #f92672; --caret: #f8f8f2;
+        --bg: #272822; --fg: #f8f8f2; --muted: #8f8f73; --line: #3e3d32; --panel: #31322a; --shade: #3e3d32; --accent: #f92672; --caret: #f8f8f2;
+        --code-kw: #f92672; --code-str: #e6db74; --code-num: #ae81ff; --code-com: #75715e; --code-fn: #66d9ef;
       }
       * {
         box-sizing: border-box;
@@ -214,6 +228,11 @@
         background: none;
         padding: 0;
       }
+      #editor pre code .tk-kw { color: var(--code-kw); }
+      #editor pre code .tk-str { color: var(--code-str); }
+      #editor pre code .tk-num { color: var(--code-num); }
+      #editor pre code .tk-com { color: var(--code-com); font-style: italic; }
+      #editor pre code .tk-fn { color: var(--code-fn); }
       #editor blockquote {
         border-left: 3px solid var(--line);
         margin: 0.6em 0;
@@ -965,6 +984,35 @@
         );
       }
 
+      /* ---------- syntax highlighting for code blocks ---------- */
+      const CODE_KEYWORDS =
+        /^(const|let|var|function|return|if|else|for|while|class|def|import|from|export|new|this|null|true|false|None|True|False|int|str|float|void|public|private|async|await|try|catch|switch|case|break|continue|in|of|do|sizeof|struct|typedef)$/;
+      const CODE_TOKEN =
+        /(\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*\b)/g;
+      function highlightCode() {
+        const sel = window.getSelection();
+        editor.querySelectorAll("pre code").forEach((code) => {
+          if (sel && sel.rangeCount && code.contains(sel.anchorNode)) return;
+          const text = (code.innerText || code.textContent || "").replace(/\u00a0/g, " ");
+          CODE_TOKEN.lastIndex = 0;
+          let out = "", last = 0, m;
+          while ((m = CODE_TOKEN.exec(text))) {
+            out += esc(text.slice(last, m.index));
+            const tok = m[0];
+            let cls = "";
+            if (/^(\/\/|\/\*|#)/.test(tok)) cls = "tk-com";
+            else if (/^["'`]/.test(tok)) cls = "tk-str";
+            else if (/^\d/.test(tok)) cls = "tk-num";
+            else if (CODE_KEYWORDS.test(tok)) cls = "tk-kw";
+            else if (text[m.index + tok.length] === "(") cls = "tk-fn";
+            out += cls ? '<span class="' + cls + '">' + esc(tok) + "</span>" : esc(tok);
+            last = m.index + tok.length;
+          }
+          out += esc(text.slice(last));
+          code.innerHTML = out;
+        });
+      }
+
       /* ---------- rendering ---------- */
       function lineNumbers(text) {
         gutter.textContent = Array.from(
@@ -988,6 +1036,7 @@
       function render() {
         const d = current();
         editor.innerHTML = d ? d.html || "" : "";
+        highlightCode();
         lineNumbers(htmlToText(editor.innerHTML));
         updateCount();
         document.body.classList.toggle(
@@ -2085,7 +2134,7 @@
       function buildCommands() {
         COMMANDS.length = 0;
         define("Menu", "all commands", "Ctrl+P", () => menuDialog());
-        define("Change theme…", "choose a theme", "", themeDialog);
+        define("Change theme…", "choose a theme", "", openThemePalette);
         define("Light / dark mode", "toggle", "", toggleTheme);
         define("Undo", "", "Ctrl+Z", undo);
         define("Redo", "", "Ctrl+Y", redo);
@@ -2134,10 +2183,42 @@
         define("About", "", "", aboutDialog);
       }
       let palIndex = 0,
-        palItems = [];
+        palItems = [],
+        palettePool = [];
+      function themeItems() {
+        const items = [
+          { name: "← Back", hint: "all commands", key: "", fn: openPalette },
+        ];
+        Object.keys(THEME_LABELS).forEach((t) => {
+          items.push({
+            name: THEME_LABELS[t],
+            hint: t === state.settings.theme ? "current" : "",
+            key: "",
+            fn: () => setSetting("theme", t),
+          });
+        });
+        items.push({
+          name: "Light / dark mode",
+          hint: state.settings.mode,
+          key: "",
+          fn: () => {
+            toggleTheme();
+            openThemePalette();
+          },
+        });
+        return items;
+      }
       function openPalette() {
         buildCommands();
-        palItems = COMMANDS.slice();
+        palettePool = COMMANDS;
+        palIndex = 0;
+        $("#pinput").value = "";
+        drawPalette();
+        $("#palette").classList.add("on");
+        $("#pinput").focus();
+      }
+      function openThemePalette() {
+        palettePool = themeItems();
         palIndex = 0;
         $("#pinput").value = "";
         drawPalette();
@@ -2149,7 +2230,7 @@
       }
       function drawPalette() {
         const q = $("#pinput").value.toLowerCase();
-        palItems = COMMANDS.filter((c) =>
+        palItems = palettePool.filter((c) =>
           (c.name + " " + c.hint + " " + c.key).toLowerCase().includes(q),
         );
         palIndex = Math.min(palIndex, Math.max(0, palItems.length - 1));
@@ -2163,7 +2244,13 @@
           "<p style='padding:8px;color:var(--muted)'>no commands</p>";
         $("#plist")
           .querySelectorAll("[data-i]")
-          .forEach((el) => (el.onclick = () => runPal(+el.dataset.i)));
+          .forEach(
+            (el) =>
+              (el.onclick = (ev) => {
+                ev.stopPropagation();
+                runPal(+el.dataset.i);
+              }),
+          );
         highlightPal(false);
       }
       function highlightPal(scroll) {
@@ -2465,6 +2552,7 @@
       /* ---------- events ---------- */
       editor.addEventListener("input", () => {
         markdownShortcuts();
+        highlightCode();
         const d = current();
         if (!d) return;
         d.html = editor.innerHTML;
@@ -2495,6 +2583,14 @@
         },
         { passive: false },
       );
+      editor.addEventListener("blur", () => {
+        highlightCode();
+        const d = current();
+        if (d) {
+          d.html = editor.innerHTML;
+          save();
+        }
+      });
       editor.addEventListener("scroll", () => {
         gutter.scrollTop = editor.scrollTop;
       });
@@ -2570,6 +2666,13 @@
           } else if (e.key === "Tab") {
             e.preventDefault();
             movePal(e.shiftKey ? -1 : 1);
+          } else if (
+            e.key === "Backspace" &&
+            !$("#pinput").value &&
+            palettePool !== COMMANDS
+          ) {
+            e.preventDefault();
+            openPalette();
           } else if (e.key === "Enter") {
             e.preventDefault();
             runPal(palIndex);
